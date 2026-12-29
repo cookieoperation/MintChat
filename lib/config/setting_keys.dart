@@ -114,6 +114,11 @@ enum AppSettings<T> {
 
     final store = AppSettings._store = await SharedPreferences.getInstance();
 
+    // Migrate the old built-in app label while preserving custom labels.
+    if (store.getString(AppSettings.applicationName.key) == 'FluffyChat') {
+      await store.setString(AppSettings.applicationName.key, 'MintChat');
+    }
+
     // Migrate wrong datatype for fontSizeFactor
     final fontSizeFactorString = Result(
       () => store.getString(AppSettings.fontSizeFactor.key),

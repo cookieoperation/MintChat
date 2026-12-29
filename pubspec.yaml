@@ -121,7 +121,6 @@ flutter:
   assets:
     - assets/
     - assets/logo/mini/
-    - assets/logo/img/sandridge_chat.png
     - assets/sounds/
     - assets/vodozemac/0.10.0/
 

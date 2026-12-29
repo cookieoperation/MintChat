@@ -3,6 +3,10 @@ name: Pull Request Workflow
 on:
   pull_request:
   merge_group:
+  push:
+    branches:
+      - branding/sandridge-chat-ios
+  workflow_dispatch:
 
 jobs:
   code_tests:
@@ -26,6 +30,11 @@ jobs:
             echo "❌ Found empty translation strings."
             exit 1
           fi
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.x'
+      - run: python -m pip install cairosvg
+      - run: python scripts/prepare-sandridge-logo.py
       - run: flutter pub get
       - name: Check if pubspec.lock is up to date
         run: git diff --exit-code pubspec.lock
@@ -75,6 +84,11 @@ jobs:
           flutter-version-file: .fvmrc
           cache: true
       - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.x'
+      - run: python -m pip install cairosvg
+      - run: python scripts/prepare-sandridge-logo.py
       - run: flutter pub get
       - run: dart run golden_screenshot:download_apple_fonts
       - run: flutter test
@@ -124,6 +138,11 @@ jobs:
         with:
           flutter-version-file: .fvmrc
           cache: true
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.x'
+      - run: python -m pip install cairosvg
+      - run: python scripts/prepare-sandridge-logo.py
       - run: flutter pub get
       - name: Prepare web
         run: ./scripts/prepare-web.sh
@@ -151,6 +170,11 @@ jobs:
           git clone --branch ${{ env.FLUTTER_VERSION }} https://github.com/flutter/flutter.git
           ./flutter/bin/flutter doctor
       - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.x'
+      - run: python -m pip install cairosvg
+      - run: python scripts/prepare-sandridge-logo.py
       - run: ./flutter/bin/flutter pub get
       - run: ./flutter/bin/flutter build linux --target-platform linux-${{ matrix.arch }}
       - name: Check ISA level
@@ -167,8 +191,19 @@ jobs:
           flutter-version-file: .fvmrc
           cache: true
       - run: ./scripts/add-firebase-messaging.sh
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.x'
+      - run: python -m pip install cairosvg
+      - run: python scripts/prepare-sandridge-logo.py
       - run: flutter pub get
       - run: flutter build ios --no-codesign
+      - name: Upload unsigned iOS app
+        uses: actions/upload-artifact@v7
+        with:
+          name: sandridge-chat-ios-unsigned
+          path: build/ios/iphoneos/Runner.app
+          if-no-files-found: error
 
   build_debug_macos:
     needs: [ code_tests ]
@@ -187,6 +222,11 @@ jobs:
             -e 's/DEVELOPMENT_TEAM = [A-Z0-9]*;/DEVELOPMENT_TEAM = "";/' \
             macos/Runner.xcodeproj/project.pbxproj
           /usr/libexec/PlistBuddy -c "Delete :keychain-access-groups" macos/Runner/DebugProfile.entitlements
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.x'
+      - run: python -m pip install cairosvg
+      - run: python scripts/prepare-sandridge-logo.py
       - run: flutter pub get
       - run: flutter build macos --debug
 
@@ -201,6 +241,11 @@ jobs:
           cache: true
       - uses: dtolnay/rust-toolchain@stable
       - run: choco install innosetup -y
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.x'
+      - run: python -m pip install cairosvg
+      - run: python scripts/prepare-sandridge-logo.py
       - run: flutter pub get
       - run: flutter build windows --debug
       - run: ./scripts/package-windows.ps1 -BuildMode Debug

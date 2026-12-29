@@ -52,7 +52,7 @@ enum AppSettings<T> {
   ),
   displayChatDetailsColumn('chat.fluffy.display_chat_details_column', false),
   // AppConfig-mirrored settings
-  applicationName<String>('chat.fluffy.application_name', 'FluffyChat'),
+  applicationName<String>('chat.fluffy.application_name', 'MintChat'),
   defaultHomeserver<String>('chat.fluffy.default_homeserver', 'matrix.org'),
   // colorSchemeSeed stored as ARGB int
   colorSchemeSeedInt<int>('chat.fluffy.color_scheme_seed', 0xFF5625BA),
@@ -113,6 +113,11 @@ enum AppSettings<T> {
     if (AppSettings._store != null) return AppSettings.store;
 
     final store = AppSettings._store = await SharedPreferences.getInstance();
+
+    // Migrate the old built-in app label while preserving custom labels.
+    if (store.getString(AppSettings.applicationName.key) == 'FluffyChat') {
+      await store.setString(AppSettings.applicationName.key, 'MintChat');
+    }
 
     // Migrate wrong datatype for fontSizeFactor
     final fontSizeFactorString = Result(

@@ -46,6 +46,23 @@ class SettingsHomeserverView extends StatelessWidget {
             mainAxisSize: .min,
             children: [
               ListTile(
+                leading: ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: Image.asset(
+                    'assets/logo/img/sandridge_chat.png',
+                    width: 56,
+                    height: 56,
+                    fit: BoxFit.contain,
+                  ),
+                ),
+                title: const Text('Sandridge Chat'),
+                subtitle: const Text(
+                  'Official Private Sandridge Family Matrix Chat\n'
+                  'A Chatroom For The Sandridge, Glibert, and Bost Families To Communicate.',
+                ),
+                isThreeLine: true,
+              ),
+              ListTile(
                 title: Text(
                   L10n.of(context).serverInformation,
                   style: TextStyle(

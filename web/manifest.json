@@ -1,11 +1,11 @@
 {
-    "name": "FluffyChat",
-    "short_name": "FluffyChat",
+    "name": "MintChat",
+    "short_name": "MintChat",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#FFFFFF",
     "theme_color": "#41a2bc",
-    "description": "The cutest messenger in the Matrix network",
+    "description": "MintChat is a private Matrix chat client",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
